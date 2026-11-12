@@ -64,13 +64,13 @@ gateway's approval is a boolean, not a real consent flow. A
 production version would need real transport (an actual MCP server
 or UTCP client), identity-aware approvals, and a durable audit
 store. See the sibling project
-[mcp-practical-toolkit](https://github.com/kbsai777/mcp-practical-toolkit)
+[mcp-practical-toolkit](https://github.com/balasaikunapareddi/mcp-practical-toolkit)
 for a real MCP server shape.
 
 ## Graduated
 
 The policy gateway from this entry grew into its own standalone repo,
-[agent-policy-gateway](https://github.com/kbsai777/agent-policy-gateway):
+[agent-policy-gateway](https://github.com/balasaikunapareddi/agent-policy-gateway):
 the same $10,000 refund scenario, generalized with declarative rules,
 a money-transfer scenario with caps and a deny-list, a purge scenario
 with role checks, and a full test suite.
