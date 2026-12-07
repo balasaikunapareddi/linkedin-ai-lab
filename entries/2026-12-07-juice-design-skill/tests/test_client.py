@@ -268,6 +268,24 @@ def test_create_sends_stable_idempotency_key():
     assert keys[0] != keys[2]  # different prompt → different job
 
 
+def test_requests_carry_browser_shaped_user_agent():
+    # Juice's API sits behind Cloudflare, which rejects Python's
+    # default urllib User-Agent with a 403 (error code 1010).
+    captured = []
+    opener = FakeOpener([{"id": "gen-1", "status": "pending"}])
+
+    def capturing(req, timeout=None):
+        captured.append(req)
+        return opener(req, timeout=timeout)
+
+    client = JuiceClient("test-key", urlopen=capturing)
+    client.create_generation("A bakery page")
+    ua = captured[0].get_header("User-agent")
+    assert ua
+    assert not ua.startswith("Python-urllib")
+    assert "juice-client" in ua
+
+
 def test_create_rejects_overlong_prompt():
     client = client_with([])
     with pytest.raises(ValueError):

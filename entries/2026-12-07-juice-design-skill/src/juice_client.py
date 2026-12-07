@@ -26,6 +26,15 @@ import uuid
 
 API_BASE = "https://api.tryjuice.ai"
 DEFAULT_MODEL = "juice-latest"
+# Juice's API sits behind Cloudflare, which rejects requests carrying
+# Python's default "Python-urllib/..." User-Agent with a 403 (error
+# code 1010). Send a browser-shaped UA that honestly identifies this
+# client instead — verified live 2026-12-07: the bare urllib UA 403s,
+# this UA gets a 200.
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; linkedin-ai-lab juice-client/1.0; "
+    "+https://github.com/balasaikunapareddi/linkedin-ai-lab)"
+)
 MAX_DIRECTIONS = 4
 # Docs cap the prompt at 32,000 chars after trimming.
 MAX_PROMPT_CHARS = 32000
@@ -114,6 +123,7 @@ class JuiceClient:
         req = urllib.request.Request(url, data=data, method=method)
         req.add_header("Authorization", "Bearer " + self._api_key)
         req.add_header("Content-Type", "application/json")
+        req.add_header("User-Agent", USER_AGENT)
         for name, value in (extra_headers or {}).items():
             req.add_header(name, value)
         try:

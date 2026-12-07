@@ -81,7 +81,7 @@ prompt, typed tools, and a REST client for Juice:
 cd entries/2026-12-07-juice-design-skill
 python3 -m src.cli "A landing page for a family bakery in Lisbon, warm and editorial."
 python3 -m src.cli --count 4 --pick 2
-python3 -m pytest -q                 # 43 tests, no key, no network
+python3 -m pytest -q                 # 44 tests, no key, no network
                                       # (install pytest first if needed: pip install pytest)
 ```
 
@@ -94,6 +94,7 @@ do not assume it is free; Juice will report 402
 
 ## What to notice
 
+- **The client sends a browser-shaped User-Agent.** Juice's API sits behind Cloudflare, which rejects Python's default urllib UA with a 403 (error code 1010) — the live run failed on exactly that before the fix. The header honestly identifies this client.
 - **The split is the whole point.** The driving agent never
   designs. It writes the brief, picks a direction, and saves the
   file. Every design decision lives in Juice's page, and the page
