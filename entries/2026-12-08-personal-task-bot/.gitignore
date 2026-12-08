@@ -1,0 +1,5 @@
+# Demo runtime state — the bot's memory is local working data,
+# not source. Keep the directory itself (via .gitkeep) so the
+# entry ships with the folder in place.
+memory/*.json
+runs.log

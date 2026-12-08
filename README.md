@@ -20,6 +20,7 @@ stay as posts; they become things you can clone and run.
 | --- | --- | --- |
 | 2026-11-02 | [MCP vs UTCP: do you need a server in front of every API?](entries/2026-11-02-mcp-vs-utcp/) | The same API called directly (UTCP-style) vs through a policy gateway (MCP-style) — and a decision function for where the layer belongs |
 | 2026-12-07 | [Juice as a design skill: an agent that lets a taste model do the designing](entries/2026-12-07-juice-design-skill/) | A design brief goes to Juice-1 as the design skill; the agent picks a direction and saves the finished HTML page 1:1, never restyled |
+| 2026-12-08 | [Personal task-bot: one bot per job, each with its own memory, tools, and schedule](entries/2026-12-08-personal-task-bot/) | A per-job bot roster in miniature — a bot searches, fetches, remembers what it learned, and runs on a schedule |
 
 ## Entry format
 
